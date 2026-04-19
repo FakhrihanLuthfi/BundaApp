@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sahabat Bunda App</title>
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="brand"><i class="fa-solid fa-gem"></i> Sahabat Bunda App</div>
+        <ul class="nav-links">
+            <li>
+                <button class="nav-btn active" onclick="openTab('dashboard')">
+                    <i class="fa-solid fa-house-chimney-window"></i> Beranda
+                </button>
+            </li>
+            <li>
+                <button class="nav-btn" onclick="openTab('dapur')">
+                    <i class="fa-solid fa-kitchen-set"></i> Dapur & Resep
+                </button>
+            </li>
+            <li>
+                <button class="nav-btn" onclick="openTab('keuangan')">
+                    <i class="fa-solid fa-vault"></i> Keuangan
+                </button>
+            </li>
+            <li>
+                <button class="nav-btn" onclick="openTab('keluarga')">
+                    <i class="fa-solid fa-house-user"></i> Keluarga
+                </button>
+            </li>
+            <li>
+                <button class="nav-btn" onclick="openTab('anak')">
+                    <i class="fa-solid fa-puzzle-piece"></i> Zona Anak
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="main-content">
+        <header>
+            <div class="header-top">
+                <div>
+                    <h1 id="greetingText">Sistem Terpadu</h1>
+                    <p id="dateDisplay" class="text-muted"></p>
+                </div>
+                <button id="themeToggle" class="btn-icon">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+            </div>
+        </header>
+
+        <div id="dashboard" class="tab-content active">
+            <div class="dashboard-grid">
+                <section class="card quote-card" style="grid-column: 1 / -1">
+                    <div class="quote-content">
+                        <i class="fa-solid fa-quote-left fa-2x"></i>
+                        <h3 id="dailyQuote">Memuat inspirasi hari ini...</h3>
+                    </div>
+                </section>
+
+                <section class="card timer-card">
+                    <h2><i class="fa-solid fa-stopwatch"></i> Timer Multi-Fungsi</h2>
+                    <div class="timer-display" id="time">00:00</div>
+                    <div class="input-group">
+                        <input type="number" id="customMinutes" placeholder="Menit" min="1" />
+                        <button class="btn btn-primary" onclick="setCustomTimer()">
+                            <i class="fa-solid fa-clock"></i> Set
+                        </button>
+                    </div>
+                    <div class="action-row">
+                        <button class="btn btn-success" id="startBtn" onclick="toggleTimer()">
+                            <i class="fa-solid fa-play"></i> Mulai
+                        </button>
+                        <button class="btn btn-outline" onclick="resetTimer()">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="card water-card">
+                    <h2><i class="fa-solid fa-droplet"></i> Hidrasi Harian</h2>
+                    <div class="water-tracker">
+                        <h1 id="waterCount">0/8</h1>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="waterProgress"></div>
+                        </div>
+                        <div class="action-row mt-15">
+                            <button class="btn btn-primary" onclick="addWater()">
+                                <i class="fa-solid fa-plus"></i> Minum
+                            </button>
+                            <button class="btn btn-outline" onclick="resetWater()">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div id="dapur" class="tab-content">
+            <div class="dashboard-grid">
+                <section class="card convert-card" style="grid-column: 1 / -1">
+                    <h2>
+                        <i class="fa-solid fa-scale-balanced"></i> Konverter Takaran Resep
+                    </h2>
+                    <div class="input-group">
+                        <input type="number" id="convAmount" placeholder="Jumlah (mis: 1)" />
+                        <select id="convFrom" class="custom-select">
+                            <option value="cup">Cup</option>
+                            <option value="sdm">Sendok Makan (sdm)</option>
+                        </select>
+                        <span style="align-self: center; font-weight: bold">=</span>
+                        <input type="text" id="convResult" placeholder="Hasil Gram/Ml" disabled />
+                        <button class="btn btn-primary" onclick="calculateConversion()">
+                            <i class="fa-solid fa-calculator"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="card grocery-card">
+                    <h2><i class="fa-solid fa-basket-shopping"></i> Daftar Belanja</h2>
+                    <div class="input-group">
+                        <input type="text" id="groceryInput" placeholder="Ketik barang..." />
+                        <button class="btn btn-primary" onclick="addItem()">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                    <ul id="groceryList" class="custom-list"></ul>
+                </section>
+
+                <section class="card pantry-card">
+                    <h2><i class="fa-solid fa-door-closed"></i> Stok Kulkas</h2>
+                    <div class="input-group">
+                        <input type="text" id="pantryInput" placeholder="Bahan" />
+                        <select id="pantryStatus" class="custom-select">
+                            <option value="Segar">Segar</option>
+                            <option value="Kritis">Kritis</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="addPantry()">
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                    </div>
+                    <ul id="pantryList" class="custom-list"></ul>
+                </section>
+            </div>
+        </div>
+
+        <div id="keuangan" class="tab-content">
+            <div class="dashboard-grid">
+                <section class="card saving-card" style="grid-column: 1 / -1">
+                    <h2>
+                        <i class="fa-solid fa-bullseye"></i> Target Tabungan Bulanan
+                    </h2>
+                    <div class="progress-text">
+                        <span>Terkumpul: <strong id="savedAmount">Rp 0</strong></span>
+                        <span>Target: <strong>Rp 5.000.000</strong></span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="savingProgress" style="background: var(--success)"></div>
+                    </div>
+                    <div class="input-group mt-15">
+                        <input type="number" id="saveInput" placeholder="Tambah tabungan (Rp)" />
+                        <button class="btn btn-success" onclick="addSaving()">
+                            <i class="fa-solid fa-piggy-bank"></i> Nabung
+                        </button>
+                    </div>
+                </section>
+
+                <section class="card expense-card" style="grid-column: 1 / -1">
+                    <h2><i class="fa-solid fa-receipt"></i> Arus Kas Keluarga</h2>
+                    <div class="input-group">
+                        <input type="text" id="expName" placeholder="Keterangan" />
+                        <input type="number" id="expPrice" placeholder="Nominal (Rp)" />
+                        <select id="expType" class="custom-select">
+                            <option value="keluar">Pengeluaran</option>
+                            <option value="masuk">Pemasukan</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="addTransaction()">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                        </button>
+                    </div>
+                    <div class="expense-table-container">
+                        <table id="expenseTable">
+                            <thead>
+                                <tr>
+                                    <th>Keterangan</th>
+                                    <th>Jenis</th>
+                                    <th>Nominal</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expenseBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="total-expense mt-15" style="
+                display: flex;
+                justify-content: space-between;
+                font-weight: bold;
+                font-size: 1.2rem;
+              ">
+                        <span>Saldo Akhir:</span>
+                        <span id="balanceAmount" style="color: var(--primary)">Rp 0</span>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div id="keluarga" class="tab-content">
+            <div class="dashboard-grid">
+                <section class="card task-card">
+                    <h2><i class="fa-solid fa-clipboard-list"></i> Jadwal & Tugas</h2>
+                    <div class="input-group">
+                        <input type="text" id="taskInput" placeholder="Tugas (mis: Bayar Listrik)" />
+                        <button class="btn btn-primary" onclick="addTask()">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                    <ul id="taskList" class="custom-list"></ul>
+                </section>
+
+                <section class="card contact-card">
+                    <h2><i class="fa-solid fa-address-book"></i> Kontak Penting</h2>
+                    <div class="input-group">
+                        <input type="text" id="contactName" placeholder="Nama (mis: Tukang Air)" />
+                        <input type="text" id="contactNum" placeholder="No. HP" />
+                        <button class="btn btn-primary" onclick="addContact()">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </button>
+                    </div>
+                    <ul id="contactList" class="custom-list"></ul>
+                </section>
+            </div>
+        </div>
+
+        <div id="anak" class="tab-content">
+            <div class="dashboard-grid">
+                <section class="card screentime-card" style="grid-column: 1 / -1">
+                    <h2>
+                        <i class="fa-solid fa-mobile-screen"></i> Batas Screen Time
+                        (Gadget)
+                    </h2>
+                    <p class="text-muted">
+                        Beri batas waktu bermain gadget anak hari ini.
+                    </p>
+                    <div class="timer-display" id="screenTimeDisplay">01:00:00</div>
+                    <div class="action-row">
+                        <button class="btn btn-success" onclick="addScreenTime(30)">
+                            <i class="fa-solid fa-plus"></i> 30 Mnt
+                        </button>
+                        <button class="btn btn-danger" id="stStartBtn" onclick="toggleScreenTime()">
+                            <i class="fa-solid fa-play"></i> Mulai Potong
+                        </button>
+                        <button class="btn btn-outline" onclick="resetScreenTime()">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="card star-card">
+                    <h2>
+                        <i class="fa-solid fa-ranking-star" style="color: var(--warning)"></i>
+                        Papan Prestasi
+                    </h2>
+                    <div class="star-display">
+                        <h1 id="totalStars">0</h1>
+                        <p>Bintang Emas</p>
+                    </div>
+                    <div class="input-group mt-15">
+                        <input type="text" id="kebaikanInput" placeholder="Tugas (mis: Lipat Selimut)" />
+                        <button class="btn btn-warning" onclick="addKebaikan()">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                    <ul id="kebaikanList" class="custom-list"></ul>
+                </section>
+
+                <section class="card quiz-card">
+                    <h2><i class="fa-solid fa-brain"></i> Kuis Asah Otak</h2>
+                    <p class="text-muted text-center">Jawab untuk +1 Bintang!</p>
+                    <div class="quiz-container">
+                        <h3 id="mathQuestion" class="math-text">?</h3>
+                        <div class="input-group">
+                            <input type="number" id="mathAnswer" placeholder="Jawaban..." />
+                            <button class="btn btn-success" onclick="checkMathAnswer()">
+                                Cek
+                            </button>
+                        </div>
+                        <p id="quizFeedback" class="feedback-text"></p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
